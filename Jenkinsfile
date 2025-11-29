@@ -56,6 +56,7 @@ pipeline {
                     git config user.email "jenkins@ci.com"
                     git config user.name "Jenkins CI"
                     sed -i "s|image:.*|image: nguyendinhvu/food-catalogue-service:${VERSION}|" aws/food-catalogue-manifest.yml
+                    git add .
                     git commit -m "Update image tag to ${VERSION}"
                     git push
                 """
